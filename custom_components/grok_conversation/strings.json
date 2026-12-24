@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Grok Conversation Agent",
+        "description": "Enter your xAI API key from https://console.x.ai to connect Grok to Home Assistant.",
+        "data": {
+          "api_key": "xAI API key"
+        },
+        "data_description": {
+          "api_key": "Create a key in the xAI console. The key is validated with a lightweight models list request."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the xAI API. Check your network connection and try again.",
+      "invalid_auth": "The xAI API key is invalid or was rejected. Check the key and try again.",
+      "unknown": "An unexpected error occurred while validating the xAI API key."
+    },
+    "abort": {
+      "already_configured": "Grok Conversation Agent is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Grok Conversation Agent options",
+        "description": "Choose the xAI model and edit the system prompt used for Assist conversations.",
+        "data": {
+          "model": "Model",
+          "prompt": "System prompt"
+        },
+        "data_description": {
+          "model": "Select a current xAI model, or type any model ID if a newer one is available.",
+          "prompt": "Instructions that define Grok's personality and behavior. The default is witty, slightly sarcastic, concise, and clear."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "grok_conversation",
+  "name": "Grok Conversation Agent",
+  "codeowners": ["@hozkomurcu"],
+  "config_flow": true,
+  "dependencies": [],
+  "after_dependencies": ["conversation"],
+  "documentation": "https://github.com/hozkomurcu/ha-grok-conversation",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/hozkomurcu/ha-grok-conversation/issues",
+  "requirements": ["openai>=1.40.0"],
+  "version": "1.0.0"
+}
