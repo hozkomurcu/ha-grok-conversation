@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Grok Conversation Agent",
-        "description": "Enter a name for this Grok agent and your xAI API key from https://console.x.ai. You can add more than one agent with different names, models, or prompts.",
+        "description": "Enter a name for this Grok agent and your xAI API key from {console_url}. You can add more than one agent with different names, models, or prompts.",
         "data": {
           "name": "Agent name",
           "api_key": "xAI API key"

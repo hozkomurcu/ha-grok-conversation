@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Grok Konuşma Aracısı",
-        "description": "Bu Grok aracısı için bir ad ve https://console.x.ai adresinden aldığınız xAI API anahtarını girin. Farklı ad, model veya istemlerle birden fazla aracı ekleyebilirsiniz.",
+        "description": "Bu Grok aracısı için bir ad ve {console_url} adresinden aldığınız xAI API anahtarını girin. Farklı ad, model veya istemlerle birden fazla aracı ekleyebilirsiniz.",
         "data": {
           "name": "Aracı adı",
           "api_key": "xAI API anahtarı"

@@ -1,10 +1,10 @@
 {
   "domain": "grok_conversation",
   "name": "Grok Conversation Agent",
+  "after_dependencies": ["conversation"],
   "codeowners": ["@hozkomurcu"],
   "config_flow": true,
   "dependencies": [],
-  "after_dependencies": ["conversation"],
   "documentation": "https://github.com/hozkomurcu/ha-grok-conversation",
   "integration_type": "service",
   "iot_class": "cloud_polling",

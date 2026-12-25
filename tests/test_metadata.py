@@ -57,6 +57,8 @@ def test_manifest_and_hacs_metadata() -> None:
     assert manifest["domain"] == "grok_conversation"
     assert manifest["config_flow"] is True
     assert manifest["version"] == "1.1.0"
+    assert list(manifest)[:2] == ["domain", "name"]
+    assert list(manifest)[2:] == sorted(list(manifest)[2:])
     assert "openai" in manifest["requirements"][0]
     assert hacs["name"] == "Grok Conversation Agent"
     assert hacs["homeassistant"] == "2024.5.0"
@@ -73,6 +75,16 @@ def test_license_and_readme() -> None:
     assert "Assist" in readme
     assert "Turkish" in readme
     assert "Reconfigure" in readme
+
+
+def _translation_strings(value: object) -> list[str]:
+    found: list[str] = []
+    if isinstance(value, dict):
+        for child in value.values():
+            found.extend(_translation_strings(child))
+    elif isinstance(value, str):
+        found.append(value)
+    return found
 
 
 def test_translation_key_parity() -> None:
@@ -97,6 +109,11 @@ def test_translation_key_parity() -> None:
         "options.step.init.data.llm_hass_api",
     ):
         assert key in string_keys
+    for payload in (strings, english, turkish):
+        for text in _translation_strings(payload):
+            assert "https://" not in text
+            assert "http://" not in text
+    assert "{console_url}" in strings["config"]["step"]["user"]["description"]
 
 
 def test_ci_workflows_run_pytest_hacs_and_hassfest() -> None:

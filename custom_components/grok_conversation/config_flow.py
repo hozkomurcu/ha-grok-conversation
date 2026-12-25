@@ -133,6 +133,7 @@ class GrokConversationConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=_user_schema(user_input),
             errors=errors,
+            description_placeholders={"console_url": "https://console.x.ai"},
         )
 
     async def async_step_reauth(

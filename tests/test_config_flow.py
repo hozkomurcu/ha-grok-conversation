@@ -61,6 +61,7 @@ async def test_user_step_shows_form(hass) -> None:
     result = await flow.async_step_user()
     assert result["type"] == "form"
     assert result["step_id"] == "user"
+    assert result["description_placeholders"]["console_url"] == "https://console.x.ai"
 
 
 @pytest.mark.asyncio
