@@ -63,6 +63,26 @@ async def test_setup_raises_not_ready_for_connection_error(hass) -> None:
 
 
 @pytest.mark.asyncio
+async def test_setup_keeps_clients_separate_for_multiple_entries(hass) -> None:
+    first = ConfigEntry(entry_id="entry-a", data={CONF_API_KEY: "key-a"})
+    second = ConfigEntry(entry_id="entry-b", data={CONF_API_KEY: "key-b"})
+    client_a = MagicMock()
+    client_a.models.list = AsyncMock(return_value=[])
+    client_b = MagicMock()
+    client_b.models.list = AsyncMock(return_value=[])
+
+    with patch(
+        "custom_components.grok_conversation.async_create_client",
+        AsyncMock(side_effect=[client_a, client_b]),
+    ):
+        assert await async_setup_entry(hass, first) is True
+        assert await async_setup_entry(hass, second) is True
+
+    assert hass.data[DOMAIN]["entry-a"] is client_a
+    assert hass.data[DOMAIN]["entry-b"] is client_b
+
+
+@pytest.mark.asyncio
 async def test_unload_removes_client(hass) -> None:
     entry = ConfigEntry(data={CONF_API_KEY: "key"})
     hass.data[DOMAIN] = {entry.entry_id: object()}

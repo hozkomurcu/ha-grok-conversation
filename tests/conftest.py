@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 import types
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
@@ -77,6 +77,7 @@ def _install_homeassistant_stubs() -> None:
             self.options = options or {}
             self.title = title
             self._unload_callbacks: list[Callable[[], None]] = []
+            self.reauth_started = False
 
         def add_update_listener(self, listener: Callable[..., Any]) -> Callable[[], None]:
             def _unsub() -> None:
@@ -86,6 +87,9 @@ def _install_homeassistant_stubs() -> None:
 
         def async_on_unload(self, func: Callable[[], None]) -> None:
             self._unload_callbacks.append(func)
+
+        def async_start_reauth(self, hass: Any) -> None:
+            self.reauth_started = True
 
     class ConfigFlow:
         """Stub config flow."""
@@ -97,6 +101,7 @@ def _install_homeassistant_stubs() -> None:
         def __init__(self) -> None:
             self.hass = HomeAssistant()
             self.unique_id = None
+            self.context: dict[str, Any] = {}
 
         async def async_set_unique_id(self, unique_id: str) -> None:
             self.unique_id = unique_id
@@ -110,8 +115,14 @@ def _install_homeassistant_stubs() -> None:
         def async_create_entry(self, **kwargs: Any) -> dict[str, Any]:
             return {"type": "create_entry", **kwargs}
 
+        def async_abort(self, **kwargs: Any) -> dict[str, Any]:
+            return {"type": "abort", **kwargs}
+
     class OptionsFlow:
         """Stub options flow."""
+
+        def __init__(self) -> None:
+            self.hass = HomeAssistant()
 
         def async_show_form(self, **kwargs: Any) -> dict[str, Any]:
             return {"type": "form", **kwargs}
@@ -144,6 +155,45 @@ def _install_homeassistant_stubs() -> None:
     intent.IntentResponse = IntentResponse
     helpers.intent = intent
 
+    llm = _module("homeassistant.helpers.llm")
+
+    @dataclass(slots=True)
+    class LLMContext:
+        platform: str
+        context: Any
+        language: str | None
+        assistant: str | None
+        device_id: str | None
+        user_prompt: str | None = None
+        agent_id: str | None = None
+
+    @dataclass(slots=True)
+    class ToolInput:
+        tool_name: str
+        tool_args: dict[str, Any]
+        id: str = ""
+
+    @dataclass
+    class ToolResult:
+        data: dict[str, Any]
+        error: bool = False
+
+    class Tool:
+        name: str
+        description: str | None = None
+        parameters: Any = None
+
+    llm.LLM_API_ASSIST = "assist"
+    llm.LLMContext = LLMContext
+    llm.ToolInput = ToolInput
+    llm.ToolResult = ToolResult
+    llm.Tool = Tool
+    llm.async_get_apis = MagicMock(
+        return_value=[types.SimpleNamespace(id="assist", name="Assist")]
+    )
+    llm.async_get_api = AsyncMock()
+    helpers.llm = llm
+
     selector = _module("homeassistant.helpers.selector")
 
     class _Selector:
@@ -158,7 +208,12 @@ def _install_homeassistant_stubs() -> None:
     selector.SelectSelectorMode = types.SimpleNamespace(DROPDOWN="dropdown")
     selector.TextSelector = _Selector
     selector.TextSelectorConfig = dict
-    selector.TextSelectorType = types.SimpleNamespace(PASSWORD="password")
+    selector.TextSelectorType = types.SimpleNamespace(
+        PASSWORD="password", TEXT="text"
+    )
+    selector.NumberSelector = _Selector
+    selector.NumberSelectorConfig = dict
+    selector.NumberSelectorMode = types.SimpleNamespace(SLIDER="slider", BOX="box")
     helpers.selector = selector
 
     entity_platform = _module("homeassistant.helpers.entity_platform")
@@ -205,6 +260,8 @@ def _install_homeassistant_stubs() -> None:
     conversation.ConversationResult = ConversationResult
     conversation.ConversationEntity = ConversationEntity
     conversation.AbstractConversationAgent = AbstractConversationAgent
+    conversation.ConversationEntityFeature = types.SimpleNamespace(CONTROL=1)
+    conversation.DOMAIN = "conversation"
     conversation.async_set_agent = MagicMock()
     conversation.async_unset_agent = MagicMock()
     components.conversation = conversation
@@ -238,5 +295,7 @@ def hass() -> Any:
     instance.config_entries.async_forward_entry_setups = AsyncMock()
     instance.config_entries.async_unload_platforms = AsyncMock(return_value=True)
     instance.config_entries.async_reload = AsyncMock()
+    instance.config_entries.async_update_entry = MagicMock()
+    instance.config_entries.async_get_entry = MagicMock(return_value=None)
     instance.async_add_executor_job = AsyncMock(side_effect=lambda func, *args: func(*args))
     return instance
