@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Grok Konuşma Aracısı",
+        "description": "Bu Grok aracısı için bir ad ve https://console.x.ai adresinden aldığınız xAI API anahtarını girin. Farklı ad, model veya istemlerle birden fazla aracı ekleyebilirsiniz.",
+        "data": {
+          "name": "Aracı adı",
+          "api_key": "xAI API anahtarı"
+        },
+        "data_description": {
+          "name": "Home Assistant içinde bu konuşma aracısı için gösterilir. Varsayılan ad Grok Conversation Agent'tır.",
+          "api_key": "Anahtarı xAI konsolunda oluşturun. Anahtar, hafif bir model listesi isteğiyle doğrulanır."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Grok Konuşma Aracısı kimliğini yeniden doğrula",
+        "description": "Kayıtlı xAI API anahtarı reddedildi. Bu aracıyı yeniden çalıştırmak için geçerli bir anahtar girin.",
+        "data": {
+          "api_key": "xAI API anahtarı"
+        },
+        "data_description": {
+          "api_key": "Yeni anahtarı xAI konsolunda oluşturun. Anahtar kaydedilmeden önce doğrulanır."
+        }
+      },
+      "reconfigure": {
+        "title": "Grok Konuşma Aracısını yeniden yapılandır",
+        "description": "Entegrasyonu kaldırmadan bu aracının xAI API anahtarını değiştirin.",
+        "data": {
+          "api_key": "xAI API anahtarı"
+        },
+        "data_description": {
+          "api_key": "Yeni anahtar, hafif bir model listesi isteğiyle doğrulanır."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "xAI API'sine bağlanılamadı. Ağ bağlantınızı kontrol edip yeniden deneyin.",
+      "invalid_auth": "xAI API anahtarı geçersiz veya reddedildi. Anahtarı kontrol edip yeniden deneyin.",
+      "unknown": "xAI API anahtarı doğrulanırken beklenmeyen bir hata oluştu."
+    },
+    "abort": {
+      "already_configured": "Grok Konuşma Aracısı zaten yapılandırılmış.",
+      "reauth_successful": "Kimlik yeniden doğrulandı. xAI API anahtarı güncellendi.",
+      "reconfigure_successful": "Yeniden yapılandırma başarılı. xAI API anahtarı güncellendi.",
+      "unknown": "Grok Konuşma Aracısı girdisi güncellenemedi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Grok Konuşma Aracısı seçenekleri",
+        "description": "xAI modelini, Assist cihaz kontrolünü, üretim ayarlarını ve konuşmalarda kullanılan sistem istemini seçin.",
+        "data": {
+          "model": "Model",
+          "prompt": "Sistem istemi",
+          "llm_hass_api": "Home Assistant LLM API",
+          "temperature": "Sıcaklık",
+          "max_tokens": "En fazla token",
+          "max_history_messages": "En fazla geçmiş iletisi"
+        },
+        "data_description": {
+          "model": "Güncel bir xAI modeli seçin veya daha yeni bir model varsa kimliğini yazın. Liste mümkün olduğunda xAI API'sinden yenilenir.",
+          "prompt": "Grok'un kişiliğini ve davranışını belirleyen yönergeler. Varsayılan üslup esprili, biraz alaycı, kısa ve nettir.",
+          "llm_hass_api": "Düz sohbet için Yok'u seçin veya Grok'un açığa çıkarılmış Home Assistant cihazlarını kontrol etmesi için Assist'i seçin.",
+          "temperature": "Rastgeleliği denetler. Düşük değerler daha odaklı, yüksek değerler daha çeşitli yanıtlar üretir.",
+          "max_tokens": "Grok'un bir yanıtta üretebileceği en fazla token sayısı.",
+          "max_history_messages": "Saklanacak önceki kullanıcı ve asistan iletisi sayısı. Konuşma geçmişini kapatmak için 0 girin."
+        }
+      }
+    }
+  }
+}

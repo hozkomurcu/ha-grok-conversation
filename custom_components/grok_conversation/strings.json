@@ -3,12 +3,34 @@
     "step": {
       "user": {
         "title": "Grok Conversation Agent",
-        "description": "Enter your xAI API key from https://console.x.ai to connect Grok to Home Assistant.",
+        "description": "Enter a name for this Grok agent and your xAI API key from https://console.x.ai. You can add more than one agent with different names, models, or prompts.",
+        "data": {
+          "name": "Agent name",
+          "api_key": "xAI API key"
+        },
+        "data_description": {
+          "name": "Shown in Home Assistant for this conversation agent. Defaults to Grok Conversation Agent.",
+          "api_key": "Create a key in the xAI console. The key is validated with a lightweight models list request."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Grok Conversation Agent",
+        "description": "The stored xAI API key was rejected. Enter a valid key to restore this agent.",
         "data": {
           "api_key": "xAI API key"
         },
         "data_description": {
-          "api_key": "Create a key in the xAI console. The key is validated with a lightweight models list request."
+          "api_key": "Create a replacement key in the xAI console. The key is validated before it is saved."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Grok Conversation Agent",
+        "description": "Replace the xAI API key for this agent without removing the integration.",
+        "data": {
+          "api_key": "xAI API key"
+        },
+        "data_description": {
+          "api_key": "The new key is validated with a lightweight models list request."
         }
       }
     },
@@ -18,21 +40,32 @@
       "unknown": "An unexpected error occurred while validating the xAI API key."
     },
     "abort": {
-      "already_configured": "Grok Conversation Agent is already configured."
+      "already_configured": "Grok Conversation Agent is already configured.",
+      "reauth_successful": "Reauthentication successful. The xAI API key was updated.",
+      "reconfigure_successful": "Reconfiguration successful. The xAI API key was updated.",
+      "unknown": "The Grok Conversation Agent entry could not be updated."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Grok Conversation Agent options",
-        "description": "Choose the xAI model and edit the system prompt used for Assist conversations.",
+        "description": "Choose the xAI model, Assist device control, generation settings, and the system prompt used for conversations.",
         "data": {
           "model": "Model",
-          "prompt": "System prompt"
+          "prompt": "System prompt",
+          "llm_hass_api": "Home Assistant LLM API",
+          "temperature": "Temperature",
+          "max_tokens": "Maximum tokens",
+          "max_history_messages": "Maximum history messages"
         },
         "data_description": {
-          "model": "Select a current xAI model, or type any model ID if a newer one is available.",
-          "prompt": "Instructions that define Grok's personality and behavior. The default is witty, slightly sarcastic, concise, and clear."
+          "model": "Select a current xAI model, or type any model ID if a newer one is available. The list is refreshed from the xAI API when possible.",
+          "prompt": "Instructions that define Grok's personality and behavior. The default is witty, slightly sarcastic, concise, and clear.",
+          "llm_hass_api": "Choose None for plain chat, or Assist to let Grok control exposed Home Assistant devices.",
+          "temperature": "Controls randomness. Lower values are more focused; higher values are more varied.",
+          "max_tokens": "Maximum number of tokens Grok may generate in a reply.",
+          "max_history_messages": "How many previous user and assistant messages to keep. Set to 0 to disable conversation history."
         }
       }
     }
